@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 // Deliberately skip until an explicit test server URI is configured. Never use production data.
 test('isolated MongoDB integration: auth, validation, access, audit, payment constraints', {skip:!process.env.TEST_MONGODB_URI},async()=>{
- const [{default:mongoose},{default:bcrypt},{Admin,models,Session,Audit},{createApp}]=await Promise.all([import('mongoose'),import('bcryptjs'),import('../src/models.js'),import('../src/app.js')]);
+ const [{default:mongoose},{default:bcrypt},{Admin,models,Session,Audit},{createApp}]=await Promise.all([import('mongoose'),import('bcryptjs'),import('../src/models.js'),import('../src/create-app.js')]);
  const dbName='esl_test_'+randomBytes(8).toString('hex');let server;
  try{
  await mongoose.connect(process.env.TEST_MONGODB_URI,{dbName,serverSelectionTimeoutMS:10000});

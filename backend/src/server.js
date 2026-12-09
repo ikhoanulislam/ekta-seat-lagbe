@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import {Admin,Session,Audit,models} from './models.js';
 import {readConfig} from './security.js';
-import {createApp} from './app.js';
+import {createApp} from './create-app.js';
 const config=readConfig();
 mongoose.set('bufferCommands',false);
 await mongoose.connect(config.uri,{serverSelectionTimeoutMS:10000,maxPoolSize:10});

@@ -10,7 +10,7 @@
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node src/server.js",
     "seed": "node --env-file=.env src/seed.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/security.js && node --check src/models.js && node --check src/seed.js",
+    "check": "node --check src/server.js && node --check src/create-app.js && node --check src/security.js && node --check src/models.js && node --check src/seed.js",
     "test": "node --test test/security.test.js",
     "test:integration": "node --test test/api.integration.js"
   },
