@@ -1,0 +1,1 @@
+{"name":"ekta-seat-lagbe-fullstack","version":"1.2.0","private":true,"scripts":{"check":"npm --prefix backend run check","test":"npm --prefix backend test","test:integration":"npm --prefix backend run test:integration","dev:backend":"npm --prefix backend run dev","dev:frontend":"npm --prefix frontend run dev","build:frontend":"npm --prefix frontend run build"}}

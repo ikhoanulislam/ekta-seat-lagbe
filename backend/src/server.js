@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+import {Admin,Session,Audit,models} from './models.js';
+import {readConfig} from './security.js';
+import {createApp} from './app.js';
+const config=readConfig();
+mongoose.set('bufferCommands',false);
+await mongoose.connect(config.uri,{serverSelectionTimeoutMS:10000,maxPoolSize:10});
+await Promise.all([Admin,Session,Audit,...Object.values(models)].map(m=>m.init()));
+const app=await createApp(config);
+const server=app.listen(config.port,()=>console.log('ESL API listening on '+config.port));
+let stopping=false;
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{if(stopping)return;stopping=true;const timeout=setTimeout(()=>process.exit(1),10000);timeout.unref();server.close(async()=>{await mongoose.disconnect();clearTimeout(timeout);process.exit(0);});});

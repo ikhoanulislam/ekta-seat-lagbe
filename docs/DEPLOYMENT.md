@@ -1,0 +1,9 @@
+# Deployment and rollback
+
+Development: follow root README. Node 22 recommended. Use separate development, test and production Atlas databases. Never commit .env or raw student/payment exports. Backend install currently uses npm install (no backend lockfile generated due to unavailable registry); generate and review package-lock.json locally, commit it and switch CI to npm ci. Frontend retains its existing lockfile; use npm ci.
+
+Render or another suitable Node host: service root `backend`, build `npm ci` after lockfile exists (otherwise npm install), start `npm start`, health path `/api/health`. Environment MONGODB_URI, FRONTEND_ORIGIN exact deployed origin, PORT supplied by host; TRUST_PROXY=1 only if precisely one trusted proxy. Provision admin from trusted terminal with `npm run seed`; never expose seed password as frontend env. No JWT secret needed. Free instances can sleep/restart; do not rely on in-memory state for exam deadlines. Actual commercial production must use an eligible hosting plan and pass load/recovery tests.
+
+Vercel or eligible static frontend host: root `frontend`, framework Vite, build `npm run build`, output `dist`, set `VITE_API_URL=https://<backend-host>/api`. Existing vercel rewrite handles SPA routes. Vercel Hobby commercial restrictions matter for paid batches; select eligible plan or alternate static host. Verify actual provider terms before launch.
+
+Rollout: backup DB, record commit/deploy IDs, validate migration on cloned development data, run tests, deploy coordinated frontend/API to staging, smoke-test, then switch production. Do not overwrite existing live frontend during development. Rollback both frontend and API together; revoke active sessions, restore backup only with explicit review of intervening data writes. Existing bcrypt hashes compatible; old JWT sessions invalid in v1.2. No live services have been deployed by this release.

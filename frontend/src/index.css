@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+ body { @apply m-0 bg-white text-ink leading-relaxed; font-family: Arial, 'Noto Sans Bengali', sans-serif; }
+ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #528b24; outline-offset: 4px; }
+ details > summary { display: list-item; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Motion system: subtle, finite entrance animations and interactive feedback. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes image-in { from { opacity: 0; transform: translateX(18px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes soft-pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+#home > div > div:first-child > * { animation: rise-in .65s ease-out both; }
+#home > div > div:first-child > :nth-child(2) { animation-delay: .08s; }
+#home > div > div:first-child > :nth-child(3) { animation-delay: .16s; }
+#home > div > div:first-child > :nth-child(4) { animation-delay: .24s; }
+#home > div > div:first-child > :nth-child(5) { animation-delay: .32s; }
+#home > div > div:nth-child(2) { animation: image-in .75s .12s ease-out both; }
+#home > div > div:nth-child(2) > div { animation: rise-in .6s .65s ease-out both; }
+header nav { animation: rise-in .45s ease-out both; }
+header details[open] > div, #mobile-menu { animation: menu-in .2s ease-out both; }
+main details[open] > p { animation: rise-in .25s ease-out both; }
+main article, main a, footer a, header a, header button { transition: transform .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease; }
+main article:hover, main article:focus-within { transform: translateY(-5px); border-color: #91c755; box-shadow: 0 12px 28px #1111110d; }
+main article i { transition: transform .25s ease, background-color .25s ease; }
+main article:hover i { transform: rotate(-5deg) scale(1.08); background-color: #B9F56D; }
+.poster-link img { transition: transform .45s ease; }
+.poster-link:hover img { transform: scale(1.035); }
+.poster-link:hover { box-shadow: 0 16px 35px #1112; }
+footer a:hover { color: #B9F56D; }
+body a[aria-label="Chat on WhatsApp"] { animation: soft-pop .45s .6s ease-out both; transition: transform .2s ease; }
+body a[aria-label="Chat on WhatsApp"]:hover { transform: scale(1.09); }
+.reveal { opacity: 0; transform: translateY(16px); }
+.reveal.is-visible, .reveal:focus-within { opacity: 1; transform: none; transition: opacity .55s ease var(--reveal-delay, 0ms), transform .55s ease var(--reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+/* V6 compact batch card and photographic overlays */
+.admission-dot { width:8px; height:8px; border-radius:50%; background:#4d9327; animation:admission-pulse 2.4s ease-out infinite; }
+@keyframes admission-pulse { 0%,100% { box-shadow:0 0 0 0 #4d932700; } 35% { box-shadow:0 0 0 5px #4d932730; } }
+.batch-stat { transition:transform .2s ease,border-color .2s ease; }
+.batch-stat:hover { transform:translateY(-3px); border-color:#91c755; }
+.batch-glow { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 32% 18%,#ffd58e30,transparent 43%); mix-blend-mode:screen; animation:lamp-breathe 5s ease-in-out infinite alternate; }
+@keyframes lamp-breathe { from { opacity:.18; } to { opacity:.8; } }
+.batch-rain { position:absolute; left:35%; right:3%; top:0; height:38%; pointer-events:none; overflow:hidden; opacity:.20; mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent); }
+.batch-rain::after { content:''; position:absolute; inset:-45% 0 0; background-image:repeating-linear-gradient(98deg,transparent 0 21px,#d6edff60 22px,transparent 23px 43px); mask-image:repeating-linear-gradient(180deg,transparent 0 15px,#000 16px 33px,transparent 34px 71px); animation:rain-fall 1.4s linear infinite; }
+@keyframes rain-fall { from { transform:translateY(-12%); } to { transform:translateY(12%); } }
+.batch-enroll:hover { box-shadow:0 8px 22px #528b2433; }
+@media (prefers-reduced-motion:reduce) { .batch-rain,.batch-glow { display:none; } .admission-dot { animation:none; } }
